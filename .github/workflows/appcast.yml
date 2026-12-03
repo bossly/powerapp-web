@@ -40,14 +40,19 @@ jobs:
           echo "🔄 Generating appcast..."
           echo "$SPARKLE_PRIVATE_KEY" | ./sparkle_tools/bin/generate_appcast --ed-key-file - public/
 
-      - name: Update Download Link in index.html
+      - name: Update Download Link and Badge in index.html
         run: |
-          LATEST_DMG=$(ls -t public/*.dmg | head -n 1)
+          LATEST_DMG=$(ls public/*.dmg 2>/dev/null | sort -V | tail -n 1)
           if [ -n "$LATEST_DMG" ]; then
             DMG_NAME=$(basename "$LATEST_DMG")
             echo "🔗 Latest DMG found: $DMG_NAME"
             # Update all references to .dmg files in index.html
             sed -E -i '' "s|href=\"([^\"]*)/[^\/\"]*\.dmg\"|href=\"\1/$DMG_NAME\"|g" index.html
+            # Update hero version badge if DMG matches Power-vX.Y.Z-macOS.dmg
+            VERSION_TAG=$(echo "$DMG_NAME" | sed -nE 's/^Power-(v[0-9]+\.[0-9]+\.[0-9]+)-macOS\.dmg$/\1/p')
+            if [ -n "$VERSION_TAG" ]; then
+              sed -E -i '' "s|<div class=\"badge\">v[0-9]+\.[0-9]+\.[0-9]+ Pre-Release Available</div>|<div class=\"badge\">$VERSION_TAG Pre-Release Available</div>|g" index.html
+            fi
           else
             echo "⚠️ No DMG files found in public/"
           fi

@@ -12,6 +12,7 @@
 - **Real-time Monitoring**: Track battery status, charge levels, and vital information
 - **Port Control (Pro)**: Toggle AC, 12V DC, and USB output directly from your Mac
 - **Device Management**: Add devices to favorites for quick access
+- **Launch at Login**: Start Power automatically when you log in (Power > Settings…)
 - **macOS Widget**: Pinned desktop and Notification Center battery widgets
 - **WiFi Binding** (Optional): Connect devices via WiFi for extended control
 
