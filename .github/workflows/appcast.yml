@@ -22,9 +22,9 @@ jobs:
 
       - name: Download Sparkle
         run: |
-          curl -L -o sparkle.tar.xz https://github.com/sparkle-project/Sparkle/releases/download/2.9.1/Sparkle-2.9.1.tar.xz
-          mkdir -p sparkle_tools
-          tar -xf sparkle.tar.xz -C sparkle_tools
+          curl -L -o "$RUNNER_TEMP/sparkle.tar.xz" https://github.com/sparkle-project/Sparkle/releases/download/2.9.1/Sparkle-2.9.1.tar.xz
+          mkdir -p "$RUNNER_TEMP/sparkle_tools"
+          tar -xf "$RUNNER_TEMP/sparkle.tar.xz" -C "$RUNNER_TEMP/sparkle_tools"
 
       - name: Generate Appcast
         env:
@@ -38,7 +38,7 @@ jobs:
           fi
           
           echo "🔄 Generating appcast..."
-          echo "$SPARKLE_PRIVATE_KEY" | ./sparkle_tools/bin/generate_appcast --ed-key-file - public/
+          echo "$SPARKLE_PRIVATE_KEY" | "$RUNNER_TEMP/sparkle_tools/bin/generate_appcast" --ed-key-file - public/
 
       - name: Update Download Link and Badge in index.html
         run: |
@@ -62,8 +62,8 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           
-          if [[ -n $(git status -s) ]]; then
-            git add public/ index.html
+          git add public/ index.html
+          if ! git diff --cached --quiet; then
             git commit -m "chore: auto-update appcast and download link"
             git push
             echo "✅ Successfully updated repository"
