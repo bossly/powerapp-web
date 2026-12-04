@@ -53,6 +53,13 @@ jobs:
             if [ -n "$VERSION_TAG" ]; then
               sed -E -i '' "s|<div class=\"badge\">v[0-9]+\.[0-9]+\.[0-9]+ Pre-Release Available</div>|<div class=\"badge\">$VERSION_TAG Pre-Release Available</div>|g" index.html
             fi
+            # Keep uk/index.html download links and badge in sync
+            if [ -f uk/index.html ]; then
+              sed -E -i '' "s|href=\"([^\"]*)/[^\/\"]*\.dmg\"|href=\"\1/$DMG_NAME\"|g" uk/index.html
+              if [ -n "$VERSION_TAG" ]; then
+                sed -E -i '' "s|<div class=\"badge\">Доступна попередня версія v[0-9]+\.[0-9]+\.[0-9]+</div>|<div class=\"badge\">Доступна попередня версія $VERSION_TAG</div>|g" uk/index.html
+              fi
+            fi
           else
             echo "⚠️ No DMG files found in public/"
           fi
@@ -63,6 +70,9 @@ jobs:
           git config --local user.name "github-actions[bot]"
           
           git add public/ index.html
+          if [ -f uk/index.html ]; then
+            git add uk/index.html
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: auto-update appcast and download link"
             git push

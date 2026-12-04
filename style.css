@@ -179,6 +179,10 @@ p {
   align-items: center;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -186,6 +190,7 @@ p {
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--text-primary);
+  text-decoration: none;
 }
 
 nav {
@@ -194,15 +199,51 @@ nav {
   gap: 24px;
 }
 
-nav a:not(.btn-secondary) {
+nav .nav-link {
   color: var(--text-secondary);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
 }
 
-nav a:not(.btn-secondary):hover {
+nav .nav-link:hover {
   color: var(--text-primary);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+}
+
+.lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.lang-option:hover {
+  color: var(--text-primary);
+}
+
+.lang-option[aria-current="page"] {
+  background: rgba(0, 122, 255, 0.2);
+  border-color: rgba(0, 122, 255, 0.5);
+  color: #38bdf8;
 }
 
 /* Hero Section */
@@ -340,6 +381,14 @@ nav a:not(.btn-secondary):hover {
   height: auto;
 }
 
+.promo-video {
+  width: 100%;
+  display: block;
+  border-radius: 0 0 12px 12px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
 /* Features Section */
 .features {
   padding: 80px 24px;
@@ -377,6 +426,83 @@ nav a:not(.btn-secondary):hover {
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
+}
+
+/* Press Section */
+.press {
+  padding: 60px 24px 40px;
+}
+
+.press-card {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.press-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+}
+
+.press-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.press-source {
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: rgba(0, 122, 255, 0.14);
+  border: 1px solid rgba(0, 122, 255, 0.35);
+  color: #38bdf8;
+}
+
+.press-date {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.press-card h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.35;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+.press-excerpt {
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.press-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+}
+
+.press-link:hover {
+  color: #7dd3fc;
+  gap: 10px;
 }
 
 /* CTA Section */
@@ -485,6 +611,32 @@ footer {
   }
 }
 
+:where(a, button):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-primary:hover,
+  .hover-lift:hover,
+  .screenshot-container:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lang-option[aria-current="page"],
+  .media-tab.active {
+    border: 2px solid Highlight;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .hero {
@@ -496,11 +648,30 @@ footer {
     width: 100%;
   }
   
-  .hero-cta a {
+  .hero-cta a,
+  .hero-cta button {
     width: 100%;
   }
   
-  nav a:not(.btn-secondary) {
+  nav {
+    gap: 12px;
+  }
+
+  nav .nav-link {
     display: none;
+  }
+
+  .navbar .btn-secondary {
+    padding: 8px 14px;
+    font-size: 0.875rem;
+  }
+
+  .press-card {
+    padding: 24px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

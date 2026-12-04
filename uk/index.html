@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power App — Моніторинг зарядних станцій на macOS</title>
+  <meta name="description"
+    content="Нативний застосунок для macOS для моніторингу портативних зарядних станцій через Bluetooth у реальному часі — без інтернету та хмарних сервісів." />
+  <link rel="canonical" href="https://bossly.github.io/powerapp-web/uk/" />
+  <link rel="alternate" hreflang="en" href="https://bossly.github.io/powerapp-web/" />
+  <link rel="alternate" hreflang="uk" href="https://bossly.github.io/powerapp-web/uk/" />
+  <link rel="alternate" hreflang="x-default" href="https://bossly.github.io/powerapp-web/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bossly.github.io/powerapp-web/uk/" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="Power App — Моніторинг зарядних станцій на macOS" />
+  <meta property="og:description"
+    content="Нативний застосунок для macOS для моніторингу портативних зарядних станцій через Bluetooth у реальному часі — без інтернету та хмарних сервісів." />
+  <meta property="og:image" content="https://bossly.github.io/powerapp-web/assets/hero-app.png" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HV1JQQCW9J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-HV1JQQCW9J');
+  </script>
+</head>
+
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+        </svg>
+        Power App
+      </a>
+      <nav aria-label="Основна">
+        <a href="#features" class="nav-link">Можливості</a>
+        <a href="#press" class="nav-link">Медіа</a>
+        <div class="lang-switch" role="group" aria-label="Мова">
+          <a href="../" class="lang-option" lang="en" hreflang="en">EN</a>
+          <a href="./" class="lang-option" lang="uk" hreflang="uk" aria-current="page">UA</a>
+        </div>
+        <a href="../Power-v0.3.1-macOS.dmg" download class="btn-secondary">Завантажити бету</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="badge">Доступна попередня версія v0.3.1</div>
+        <h1 class="fade-up">Контролюйте свою <br><span class="text-gradient">портативну енергію</span></h1>
+        <p class="fade-up delay-1">Нативний застосунок для macOS, щоб відстежувати заряд, потужність і стан ваших
+          Bluetooth-станцій у реальному часі — навіть без інтернету.</p>
+        <div class="hero-cta fade-up delay-2">
+          <a href="../Power-v0.3.1-macOS.dmg" download class="btn-primary">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Завантажити бета-версію
+          </a>
+          <button type="button" id="watch-promo-btn" class="btn-secondary">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Дивитись промо
+          </button>
+          <a href="https://github.com/bossly/powerapp-web/issues/new" target="_blank" rel="noopener noreferrer" class="btn-outline">Залишити
+            відгук</a>
+        </div>
+        <div class="supported-brands fade-up delay-3">
+          <span>Сумісний із:</span>
+          <div class="brand-tags">
+            <span class="brand-tag">Ecoflow</span>
+            <span class="brand-tag">Bluetti</span>
+            <span class="brand-tag">Anker SOLIX</span>
+            <span class="brand-tag">Jk-BMS</span>
+            <span class="brand-tag">Jackery</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper fade-up delay-2">
+        <div class="media-switch">
+          <button type="button" id="show-video-btn" class="media-tab active" aria-pressed="true">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Промо-відео
+          </button>
+          <button type="button" id="show-screen-btn" class="media-tab" aria-pressed="false">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            Скріншот
+          </button>
+        </div>
+        <div class="glass-panel screenshot-container">
+          <div class="mac-header">
+            <span class="mac-dot close"></span>
+            <span class="mac-dot minimize"></span>
+            <span class="mac-dot maximize"></span>
+            <span class="mac-title" id="media-title" data-video-title="Power App — Промо-відео" data-screen-title="Power App — Нативний інтерфейс macOS">Power App — Промо-відео</span>
+          </div>
+          <div id="video-wrapper">
+            <video id="hero-promo-video" class="promo-video" src="../Power-Promo.mp4" poster="../assets/hero-app.png" controls playsinline preload="metadata"></video>
+          </div>
+          <img id="hero-screenshot-img" src="../assets/hero-app.png" alt="Інтерфейс застосунку Power App для macOS" class="app-screenshot" hidden />
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features container">
+      <div class="section-header">
+        <h2>Зручна інтеграція</h2>
+        <p>Усе необхідне, щоб тримати ваші зарядні станції під контролем.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass-panel hover-lift">
+          <div class="feature-icon">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+          </div>
+          <h3>Автопошук через BLE</h3>
+          <p>Автоматично знаходьте та підключайтеся до сумісних зарядних станцій через Bluetooth Low Energy без ручного
+            спарювання та доступу до інтернету.</p>
+        </div>
+        <div class="feature-card glass-panel hover-lift">
+          <div class="feature-icon">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+              <line x1="6" y1="8" x2="6" y2="8"></line>
+              <line x1="6" y1="12" x2="6" y2="12"></line>
+              <line x1="6" y1="16" x2="6" y2="16"></line>
+              <polyline points="10 8 14 12 10 16"></polyline>
+            </svg>
+          </div>
+          <h3>Дані в реальному часі</h3>
+          <p>Відстежуйте рівень заряду, вхідну й вихідну потужність, температуру та ключові індикатори стану в нативному
+            інтерфейсі macOS.</p>
+        </div>
+        <div class="feature-card glass-panel hover-lift">
+          <div class="feature-icon">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+              </polygon>
+            </svg>
+          </div>
+          <h3>Керування пристроями</h3>
+          <p>Додавайте улюблені пристрої для швидкого доступу та миттєво перемикайтеся між кількома зарядними станціями.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="press" class="press container">
+      <div class="section-header">
+        <h2>У медіа</h2>
+        <p>Що пишуть про Power App українські технологічні видання.</p>
+      </div>
+      <article class="press-card glass-panel hover-lift">
+        <div class="press-meta">
+          <span class="press-source">dev.ua</span>
+          <time class="press-date" datetime="2026-10-16">16 жовтня 2026</time>
+        </div>
+        <h3>«Розробник створив застосунок для macOS, який моніторить зарядні станції без інтернету через Bluetooth»</h3>
+        <p class="press-excerpt">Видання dev.ua розповіло про Power App — нативний застосунок для macOS, що підключається до EcoFlow, Bluetti, Anker та JK-BMS напряму через Bluetooth LE і працює автономно навіть під час блекаутів.</p>
+        <a class="press-link" href="https://dev.ua/news/zastosunok-dlia-monitorynhu-zariadnykh-stantsii-1792141842" target="_blank" rel="noopener noreferrer">
+          Читати статтю на dev.ua
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+        </svg>
+        Power App
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/bossly/powerapp-web/issues/new" target="_blank" rel="noopener noreferrer">Відгуки</a>
+        <a href="https://github.com/bossly/powerapp-web/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Конфіденційність</a>
+        <a href="https://github.com/bossly/powerapp-web/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">Умови використання</a>
+        <a href="../" lang="en" hreflang="en" data-lang-switch>English</a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> Power App. Усі права захищено.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Set current year in footer
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // Smooth scrolling for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -49,12 +50,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Track Privacy/Terms Clicks
+  // Track Privacy/Terms/Press/Language Clicks
   document.querySelectorAll('a[href*="PRIVACY.md"]').forEach(link => {
     link.addEventListener('click', () => trackEvent('privacy_click', { event_category: 'Legal' }));
   });
   document.querySelectorAll('a[href*="TERMS.md"]').forEach(link => {
     link.addEventListener('click', () => trackEvent('terms_click', { event_category: 'Legal' }));
+  });
+  document.querySelectorAll('.press-link').forEach(link => {
+    link.addEventListener('click', () => trackEvent('press_click', { event_category: 'Engagement', event_label: 'dev.ua' }));
+  });
+  document.querySelectorAll('.lang-option, a[data-lang-switch]').forEach(link => {
+    link.addEventListener('click', () => {
+      const targetLang = link.getAttribute('hreflang');
+      if (targetLang === 'en' || targetLang === 'uk') {
+        try {
+          window.localStorage.setItem('power-lang', targetLang);
+        } catch {}
+      }
+      if (!link.hasAttribute('aria-current')) {
+        trackEvent('language_switch', { event_category: 'Navigation', event_label: targetLang || '' });
+      }
+    });
   });
 
   // Track Time Stayed on Page
@@ -98,19 +115,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const mediaTitle = document.getElementById('media-title');
 
   function setMode(mode) {
-    if (mode === 'video') {
-      videoWrapper.style.display = 'block';
-      screenshotImg.style.display = 'none';
-      showVideoBtn?.classList.add('active');
-      showScreenBtn?.classList.remove('active');
-      if (mediaTitle) mediaTitle.textContent = 'Power App — Promo Video';
-    } else {
-      videoWrapper.style.display = 'none';
-      screenshotImg.style.display = 'block';
-      showVideoBtn?.classList.remove('active');
-      showScreenBtn?.classList.add('active');
-      if (promoVideo && !promoVideo.paused) promoVideo.pause();
-      if (mediaTitle) mediaTitle.textContent = 'Power App — macOS Native Interface';
+    const isVideo = mode === 'video';
+    if (videoWrapper) videoWrapper.hidden = !isVideo;
+    if (screenshotImg) screenshotImg.hidden = isVideo;
+    showVideoBtn?.classList.toggle('active', isVideo);
+    showScreenBtn?.classList.toggle('active', !isVideo);
+    showVideoBtn?.setAttribute('aria-pressed', String(isVideo));
+    showScreenBtn?.setAttribute('aria-pressed', String(!isVideo));
+    if (!isVideo && promoVideo && !promoVideo.paused) promoVideo.pause();
+    if (mediaTitle) {
+      mediaTitle.textContent = isVideo
+        ? (mediaTitle.dataset.videoTitle || 'Power App — Promo Video')
+        : (mediaTitle.dataset.screenTitle || 'Power App — macOS Native Interface');
     }
   }
 
