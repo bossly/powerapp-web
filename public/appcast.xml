@@ -7,6 +7,21 @@
         <language>en</language>
         <!-- Sparkle's generate_appcast tool will automatically add <item> elements here based on your .zip or .dmg updates -->
         <item>
+            <title>0.4.0</title>
+            <pubDate>Tue, 08 Dec 2026 09:35:14 +0200</pubDate>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>0.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.6</sparkle:minimumSystemVersion>
+            <enclosure url="https://bossly.github.io/powerapp-web/Power-v0.4.0-macOS.dmg" length="3449845" type="application/octet-stream" sparkle:edSignature="z0QWB1JkjKW2IpG4c0kiT0D3u/7Mvl+F6R1L8khYdRPYE2mZY1GeBJGI2ajs0zLTYPeRn6QEse1O1mqSR/0DDA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://bossly.github.io/powerapp-web/Power23-22.delta" sparkle:deltaFrom="22" length="286318" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="PXNrwQR3t+K6Dm69MxFFdJoEAtBB6s2FmxUUP/+YMUZ+CB5MYcCnuXlk/enW0yirhx2WpTctoTVqP/Lzh9gGBg=="/>
+                <enclosure url="https://bossly.github.io/powerapp-web/Power23-20.delta" sparkle:deltaFrom="20" length="320262" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="O273SsH1r64Ga3iTcnNysqQ8YpZS8pk7zH9jUhROeo+eHc8xRgsJfYg2C39MIW1bP3hPX1Lim4Uqfd59IGKkCw=="/>
+                <enclosure url="https://bossly.github.io/powerapp-web/Power23-19.delta" sparkle:deltaFrom="19" length="320702" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="TBJj0Mvcg9BsB8tzzm8cyLwBbW4SuLdVuXVy2XWk8sRMS/E2csGqoAS8VMvTA1hwITEsBr3ZQsVdFqJaKud+BA=="/>
+                <enclosure url="https://bossly.github.io/powerapp-web/Power23-18.delta" sparkle:deltaFrom="18" length="342926" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="NhP2BVoMA4TKKMwk+jwKG3ooE3kjYF60NrqhpMZiN/V2vFG+mDBDYY8C52LmEzlJbYsOiVHxysj51QNTH5ZbBw=="/>
+                <enclosure url="https://bossly.github.io/powerapp-web/Power23-16.delta" sparkle:deltaFrom="16" length="377446" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EQqVTz0dyc8pcVHIr0s7zmj9/k8fzFTvlyjBjHP614OQdLerOGCvTYg2onVp5EvvWGJisJAvjprzU+az4ljDDg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.3.2</title>
             <pubDate>Mon, 07 Dec 2026 19:41:12 +0200</pubDate>
             <sparkle:version>22</sparkle:version>
@@ -34,21 +49,6 @@
                 <enclosure url="https://bossly.github.io/powerapp-web/Power20-16.delta" sparkle:deltaFrom="16" length="196606" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="qvkkymYD00jmJN2TXSNsLsxSREwlHaNi99jR/NADbhntPg91Md8gmcD0AHAU6UvoeUsF+l3iLx5BsgfQ34gJBw=="/>
                 <enclosure url="https://bossly.github.io/powerapp-web/Power20-15.delta" sparkle:deltaFrom="15" length="268666" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="CybkT9xsP+akdOiwC8F97mgFbexaMIyRodAHKSacJPxBVzh+dfKE653o5igFFSAL6LL5qyGdPpjMQYuY4+/DCw=="/>
                 <enclosure url="https://bossly.github.io/powerapp-web/Power20-14.delta" sparkle:deltaFrom="14" length="1267414" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="980336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="W0OUTPNvoMJ8hR+NVqOMygfHBaaizenazvzOgNhMWTsfsrr6abWFwvKl/moq3h1JAUM62Ljm6yrHYPDkwpxjAQ=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.3.0</title>
-            <pubDate>Thu, 03 Dec 2026 22:58:59 +0200</pubDate>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.6</sparkle:minimumSystemVersion>
-            <enclosure url="https://bossly.github.io/powerapp-web/Power-v0.3.0-macOS.dmg" length="3428933" type="application/octet-stream" sparkle:edSignature="sLbxgq6ldSDbGPrPIxR+lrEg6D6pPm+lf41yKMDS7FfXNqu+B89ILDsCT8fzdR9HGqWpXkTyXz14YEe7MIQ1Ag=="/>
-            <sparkle:deltas>
-                <enclosure url="https://bossly.github.io/powerapp-web/Power19-18.delta" sparkle:deltaFrom="18" length="134574" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Idmj09qWtAOHJ/eVUI6DI59wWXQBHwbx6FrVNmrpXj+v5tB6LC6hKI61ESfHfPLeonVNzQbpu0MsekFiEiYACQ=="/>
-                <enclosure url="https://bossly.github.io/powerapp-web/Power19-16.delta" sparkle:deltaFrom="16" length="185966" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977824" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="nwO7sf5/S//lDnAI61d/PpxeiAFk387N3BVNa7G7CCosMdZ8jL2c9kK38KQiGVtP8G5/gTpp4bujxbxUCjNpCA=="/>
-                <enclosure url="https://bossly.github.io/powerapp-web/Power19-15.delta" sparkle:deltaFrom="15" length="262970" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="qx7FLaOam3uCndXf3g3Y1zMHAXJXWzLQXWCjeTTsnnC4qwa4Kf1eJSKPr8f0SkMA10a6660QClVabxjBhxM6Cw=="/>
-                <enclosure url="https://bossly.github.io/powerapp-web/Power19-14.delta" sparkle:deltaFrom="14" length="1265686" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="980336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="TdcDNdA65lRyhm5xFZCWl/xT0RgqOJmYo4dzPkCPnMpBYA9tdQQfFqDV/T5HZwPvNAQILrfjXLrRoi34j3a5DA=="/>
-                <enclosure url="https://bossly.github.io/powerapp-web/Power19-12.delta" sparkle:deltaFrom="12" length="1278498" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="980336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="x7xndZqzF4rWz9aTJs1WA6eSxRD9i393ddMiQYhAuKLDNbSErmksxYGgNQJR1SaScYWZstULznW2LwnPEuj8DQ=="/>
             </sparkle:deltas>
         </item>
     </channel>
